@@ -31,6 +31,11 @@ jobs:
       - name: Require provenance update for public asset changes
         run: python3 scripts/validate_publication_change.py
 
+      - name: Verify locked Phyllotaxis assets
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run verify:phyllotaxis
+
       - name: Validate publication provenance
         run: python3 scripts/validate_publication.py
 

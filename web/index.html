@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-phyllotaxis-profile="utility">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,20 +8,16 @@
       name="description"
       content="Digitalis is an active Micrantha laboratory project exploring backend-authoritative mobile application trust, attestation, protected configuration delivery, and deterministic startup policy."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,wght@0,500;1,500&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="./assets/phyllotaxis/chroma.css" />
     <link rel="stylesheet" href="./styles.css" />
+    <script src="./main.js"></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="page-shell">
       <header class="site-header">
         <a class="brand" href="#top" aria-label="Digitalis home">
-          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-mark" aria-hidden="true">Di</span>
           <span>Digitalis</span>
         </a>
         <nav class="site-nav" aria-label="Primary">
@@ -30,16 +26,15 @@
           <a href="#roadmap">Roadmap</a>
           <a href="./whitepaper.html">Whitepaper</a>
         </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" hidden>☯</button>
+        <div class="theme-settings" id="theme-settings" hidden>
+          <span id="theme-state"></span>
+          <button id="theme-system" type="button">Use system theme</button>
+        </div>
       </header>
 
       <main id="main-content">
-        <section class="hero reveal">
-          <div class="hero-mark" aria-hidden="true">
-            <div class="leaf leaf-a"></div>
-            <div class="leaf leaf-b"></div>
-            <div class="leaf leaf-c"></div>
-            <div class="stem"></div>
-          </div>
+        <section class="hero">
           <div class="hero-copy">
             <p class="pill">Micrantha laboratory · active development</p>
             <h1>Mobile trust that remains <em>backend-authoritative.</em></h1>
@@ -54,9 +49,18 @@
               <a class="button button-secondary" href="./whitepaper.html">Read the public whitepaper</a>
             </div>
           </div>
+          <aside class="trust-model" aria-label="Trust bootstrap overview">
+            <p class="kicker">intended trust bootstrap</p>
+            <div class="model-stage"><strong>Mobile application</strong><span>Collect platform evidence</span></div>
+            <p class="model-arrow" aria-hidden="true">↓</p>
+            <div class="model-stage model-authority"><strong>Backend authority</strong><span>Verify evidence · decide policy · authorize release</span></div>
+            <p class="model-arrow" aria-hidden="true">↓</p>
+            <div class="model-stage"><strong>Protected operation</strong><span>Install approved configuration · refresh trust</span></div>
+            <p class="model-note">Protected capabilities remain off unless the required trust conditions succeed.</p>
+          </aside>
         </section>
 
-        <section class="summary-grid reveal" aria-label="Project summary">
+        <section class="summary-grid" aria-label="Project summary">
           <article>
             <p class="kicker">Current phase</p>
             <h2>Architecture and prototype</h2>
@@ -75,7 +79,7 @@
         </section>
 
         <section class="section" id="status">
-          <div class="section-heading reveal">
+          <div class="section-heading">
             <p class="eyebrow">Current status</p>
             <h2>Defined enough to evaluate. Not yet represented as production-complete.</h2>
             <p>
@@ -91,7 +95,7 @@
             </p>
           </div>
 
-          <div class="status-table reveal">
+          <div class="status-table">
             <article>
               <span class="status status-defined">Status: Defined</span>
               <div>
@@ -131,7 +135,7 @@
         </section>
 
         <section class="section architecture-section" id="architecture">
-          <div class="section-heading reveal">
+          <div class="section-heading">
             <p class="eyebrow">Architecture</p>
             <h2>An additive trust layer, not a claim that the client becomes trustworthy.</h2>
             <p>
@@ -142,7 +146,7 @@
             </p>
           </div>
 
-          <div class="flow-grid reveal">
+          <div class="flow-grid">
             <article>
               <span>01</span>
               <h3>Collect</h3>
@@ -177,11 +181,11 @@
         </section>
 
         <section class="section principles-section">
-          <div class="section-heading reveal">
+          <div class="section-heading">
             <p class="eyebrow">Engineering principles</p>
             <h2>Explicit controls for systems that must fail predictably.</h2>
           </div>
-          <div class="card-grid reveal">
+          <div class="card-grid">
             <article>
               <h3>Fail closed</h3>
               <p>Protected capabilities stay unavailable when evidence, policy, configuration, or storage cannot be verified.</p>
@@ -210,11 +214,11 @@
         </section>
 
         <section class="section roadmap-section" id="roadmap">
-          <div class="section-heading reveal">
+          <div class="section-heading">
             <p class="eyebrow">Near-term roadmap</p>
             <h2>Consolidate the implementation before expanding the promise.</h2>
           </div>
-          <ol class="roadmap reveal">
+          <ol class="roadmap">
             <li>
               <span>1</span>
               <div>
@@ -246,7 +250,7 @@
           </ol>
         </section>
 
-        <section class="notice reveal">
+        <section class="notice">
           <div>
             <p class="eyebrow">Public project boundary</p>
             <h2>Digitalis Community publishes reviewed public material.</h2>
@@ -262,7 +266,7 @@
 
       <footer class="site-footer">
         <div>
-          <p class="brand footer-brand"><span class="brand-mark" aria-hidden="true"></span><span>Digitalis</span></p>
+          <p class="brand footer-brand"><span class="brand-mark" aria-hidden="true">Di</span><span>Digitalis</span></p>
           <p>Mobile application trust infrastructure in the Micrantha laboratory.</p>
         </div>
         <div class="footer-links">
@@ -272,6 +276,5 @@
         </div>
       </footer>
     </div>
-    <script src="./main.js"></script>
   </body>
 </html>

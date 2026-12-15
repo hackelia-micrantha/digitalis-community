@@ -187,22 +187,23 @@ def validate_security_txt(errors: list[str]) -> None:
 
 
 def validate_progressive_enhancement(errors: list[str]) -> None:
-    styles_path = SITE / "styles.css"
-    script_path = SITE / "main.js"
-    if not styles_path.is_file() or not script_path.is_file():
-        return
-
-    styles = styles_path.read_text(encoding="utf-8")
-    script = script_path.read_text(encoding="utf-8")
-    reveal_rule = re.search(r"\.reveal\s*\{(?P<body>[^}]*)\}", styles, re.DOTALL)
-    if reveal_rule is None or not re.search(r"opacity\s*:\s*1", reveal_rule.group("body")):
-        fail(errors, "base .reveal styling must keep content visible without JavaScript")
-    if ".js .reveal" not in styles or ".js .reveal.is-visible" not in styles:
-        fail(errors, "reveal animation must be scoped behind the JavaScript marker")
-    if 'classList.add("js")' not in script:
-        fail(errors, "main.js must explicitly enable the JavaScript animation state")
-    if '"IntersectionObserver" in window' not in script or "is-visible" not in script:
-        fail(errors, "main.js must provide IntersectionObserver and readable fallback behavior")
+    for document in sorted(SITE.glob("*.html")):
+        text = document.read_text(encoding="utf-8")
+        parser = DocumentParser()
+        parser.feed(text)
+        for host in ("fonts.googleapis.com", "fonts.gstatic.com"):
+            if any(urlsplit(ref).hostname == host for _, ref in parser.references):
+                fail(errors, f"{document.name} references a font host blocked by CSP: {host}")
+        if 'data-phyllotaxis-profile="utility"' not in text:
+            fail(errors, f"{document.name} must select the Utility profile")
+        if not any(ref.endswith("assets/phyllotaxis/chroma.css") for _, ref in parser.references):
+            fail(errors, f"{document.name} must load the local Chroma stylesheet")
+        if not re.search(r'<button\b[^>]*id="theme-toggle"[^>]*\bhidden\b', text):
+            fail(errors, f"{document.name} theme toggle must remain hidden until enhanced")
+        if not re.search(r'<div\b[^>]*id="theme-settings"[^>]*\bhidden\b', text):
+            fail(errors, f"{document.name} theme settings must remain hidden until enhanced")
+        if re.search(r'<(?:main|section|article)\b[^>]*\bhidden\b', text):
+            fail(errors, f"{document.name} must expose content without JavaScript")
 
 
 def local_target(document: Path, reference: str) -> tuple[Path, str] | None:

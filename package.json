@@ -1,0 +1,14 @@
+{
+  "name": "digitalis-community-site",
+  "version": "0.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "verify:phyllotaxis": "cmp \"$(node -p 'require.resolve(\"@micrantha/phyllotaxis/chroma.css\")')\" web/assets/phyllotaxis/chroma.css && cmp node_modules/@micrantha/phyllotaxis/LICENSE web/assets/phyllotaxis/LICENSE.txt"
+  },
+  "dependencies": {
+    "@micrantha/phyllotaxis": "0.1.0-alpha.3"
+  }
+}
