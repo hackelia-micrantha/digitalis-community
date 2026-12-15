@@ -1,0 +1,4 @@
+node_modules/
+.npm-cache/
+.local-previews/
+__pycache__/

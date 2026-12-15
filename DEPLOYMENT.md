@@ -17,6 +17,19 @@ Configure the Git integration with:
 
 Credentials and account identifiers must remain in Cloudflare or the deployment environment, not in this repository.
 
+## Phyllotaxis assets
+
+The static site uses the exact public npm package `@micrantha/phyllotaxis@0.1.0-alpha.3`.
+The exported Chroma CSS and Apache-2.0 license are checked in under
+`web/assets/phyllotaxis/`, so the existing deploy path needs no runtime npm,
+CDN, or new build stage. Node 20 or later is required for dependency verification.
+
+Run `npm ci --ignore-scripts --no-audit --no-fund` and
+`npm run verify:phyllotaxis` to verify the locked dependency and compare the
+published files byte for byte with the package export. When changing the
+version, update both the lock and the checked-in assets and record their
+exact provenance in the publication manifest.
+
 ## Pre-deployment validation
 
 Run:

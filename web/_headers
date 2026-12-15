@@ -22,3 +22,6 @@
 
 /.well-known/security.txt
   Cache-Control: public, max-age=0, must-revalidate
+
+/assets/phyllotaxis/*
+  Cache-Control: public, max-age=3600, must-revalidate

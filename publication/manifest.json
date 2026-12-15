@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "publication_id": "digitalis-community-synthetic-lifecycle-2026-10-13",
-  "reviewed_at": "2026-10-13",
+  "publication_id": "digitalis-community-phyllotaxis-2026-12-14",
+  "reviewed_at": "2026-12-14",
   "direction": "one-way-inbound",
   "destination": {
     "repository": "hackelia-micrantha/digitalis-community",
@@ -22,43 +22,43 @@
   "artifacts": [
     {
       "path": "web/index.html",
-      "version": "2026-10-07",
+      "version": "2026-12-14",
       "ownership": "publication-owned",
       "generation_method": "reviewed-public-maintenance",
-      "source_reference": "public-maintenance:restore-pre-phyllotaxis-live",
-      "sha256": "65445168465d62d3f1662c937b88bb61779837f828f0e2b44830aa14bddb423e"
+      "source_reference": "public-maintenance:phyllotaxis-utility-alpha3",
+      "sha256": "71f6a968731cf3fc51d328807c8ba27d6c4c2e8bda39a7d1042fe5aa2eee2a3a"
     },
     {
       "path": "web/whitepaper.html",
-      "version": "2026-10-07",
+      "version": "2026-12-14",
       "ownership": "publication-owned",
       "generation_method": "reviewed-public-maintenance",
-      "source_reference": "public-maintenance:restore-pre-phyllotaxis-live",
-      "sha256": "43f06a9cbd2a8741fe6490ff60eb69cf14bba104f0264677fabcc080ee2761b1"
+      "source_reference": "public-maintenance:phyllotaxis-utility-alpha3",
+      "sha256": "0eb597faddae770e5d5cd7d30829c3173d5dcb2ee73ecc1683bae8779598123b"
     },
     {
       "path": "web/styles.css",
-      "version": "2026-10-07",
+      "version": "2026-12-14",
       "ownership": "publication-owned",
       "generation_method": "reviewed-public-maintenance",
-      "source_reference": "public-maintenance:restore-pre-phyllotaxis-live",
-      "sha256": "69a2212c5438fd0e2d28b70ef7f57acaea2f0a39e7cd31bfe28fd1fcc67bf60f"
+      "source_reference": "public-maintenance:phyllotaxis-utility-alpha3",
+      "sha256": "1a76c579ae217ef6cfb9d6dba6317556a26185bca0f5aca636f5bca474457d7a"
     },
     {
       "path": "web/main.js",
-      "version": "2026-07-27",
+      "version": "2026-12-14",
       "ownership": "publication-owned",
       "generation_method": "reviewed-public-maintenance",
-      "source_reference": "public-pr-3",
-      "sha256": "1b7070fec6dd20f8b890d208ebc52ec98fac28d8b133f20e0b583322366c0f1d"
+      "source_reference": "public-maintenance:phyllotaxis-utility-alpha3",
+      "sha256": "a6d648a437007e47e1a855f6f4797182d3bb19ddf2eddfbfc93a36027bacc114"
     },
     {
       "path": "web/_headers",
-      "version": "2026-07-27",
+      "version": "2026-12-14",
       "ownership": "publication-owned",
       "generation_method": "reviewed-public-maintenance",
-      "source_reference": "public-pr-4",
-      "sha256": "aa2586656a10a8d00f922eb8d363300b019721ef1dcb76d43686e7be9e6c8130"
+      "source_reference": "public-maintenance:phyllotaxis-utility-alpha3",
+      "sha256": "6fdd9c51c7d01003945b250ba3707302ad9d5e91b31a487c833541672fab0d3d"
     },
     {
       "path": "web/.well-known/security.txt",
@@ -70,11 +70,11 @@
     },
     {
       "path": "web/404.html",
-      "version": "2026-08-01",
+      "version": "2026-12-14",
       "ownership": "publication-owned",
       "generation_method": "reviewed-public-maintenance",
-      "source_reference": "production-polish",
-      "sha256": "9a73481452682509dde5404ee3f77286cdd9773c710e8c2800b12559d140845f"
+      "source_reference": "public-maintenance:phyllotaxis-utility-alpha3",
+      "sha256": "d6a85f7360d543029379356dbb854fb27d68ff5b0a805d054b0921ce6f355a39"
     },
     {
       "path": "web/robots.txt",
@@ -107,6 +107,22 @@
       "generation_method": "reviewed-public-maintenance",
       "source_reference": "public-candidate:pr-22",
       "sha256": "e15770a48ea377846575a571cd5439c162fd66b6bfba88da857f0b087946adea"
+    },
+    {
+      "path": "web/assets/phyllotaxis/LICENSE.txt",
+      "version": "2026-12-14",
+      "ownership": "external-artifact",
+      "generation_method": "byte-for-byte-npm-export",
+      "source_reference": "npm:@micrantha/phyllotaxis@0.1.0-alpha.3",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "web/assets/phyllotaxis/chroma.css",
+      "version": "2026-12-14",
+      "ownership": "external-artifact",
+      "generation_method": "byte-for-byte-npm-export",
+      "source_reference": "npm:@micrantha/phyllotaxis@0.1.0-alpha.3",
+      "sha256": "1228812a080054ae901b13a7c984f92f6e801de135a8e8cec52c8fbe3849c1d5"
     }
   ]
 }

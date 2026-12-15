@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-phyllotaxis-profile="utility">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,18 +7,25 @@
     <meta name="description" content="The requested Digitalis Community page could not be found." />
     <meta name="robots" content="noindex" />
     <link rel="canonical" href="https://digitalis.micrantha.com/404.html" />
+    <link rel="stylesheet" href="/assets/phyllotaxis/chroma.css" />
     <link rel="stylesheet" href="/styles.css" />
+    <script src="/main.js"></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="page-shell">
       <header class="site-header">
         <a class="brand" href="/" aria-label="Digitalis home">
-          <span class="brand-mark" aria-hidden="true"></span><span>Digitalis</span>
+          <span class="brand-mark" aria-hidden="true">Di</span><span>Digitalis</span>
         </a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" hidden>☯</button>
+        <div class="theme-settings" id="theme-settings" hidden>
+          <span id="theme-state"></span>
+          <button id="theme-system" type="button">Use system theme</button>
+        </div>
       </header>
       <main id="main-content">
-        <section class="hero reveal">
+        <section class="hero">
           <div class="hero-copy">
             <p class="pill">404 · page not found</p>
             <h1>This route is not part of the <em>public boundary.</em></h1>
